@@ -37,8 +37,8 @@ elapsed = time.perf_counter() - start
 print(f"Full lookup table (1,000,000 entries) built in {elapsed:.3f} s")
 ```
 
-```
-> python3 sha256.py
+```console
+$ python3 sha256.py
 Target hash: 48290cf691c41cbc99b2396d2e5313ccfba91987b384e6d8f08b951fa5045e83
 Found OTP: 482915
 Time: 0.186 s
@@ -49,8 +49,8 @@ Computing the entire lookup table is inexpensive, and after that finding any
 hash is instant. Even using a stronger hash function like SHA-512 will not make
 a significant difference:
 
-```
-> python3 sha512.py
+```console
+$ python3 sha512.py
 Target hash: b95793ebf89852c548809e8de994c641b67d50f8b8b12cd5ddf8e1fe198361c9d361502fe154f51c7eff7bcc0d19bd9c90adf1d63414e0f35ece1d9ec0f79eca
 Found OTP: 482915
 Time: 0.206 s
@@ -61,8 +61,8 @@ The solution for this is to use an HMAC-SHA function. These functions also take
 a key as an input to generate the hash. If the key is kept secret, it becomes
 infeasible to compute the hash:
 
-```
-echo -n "482915" | openssl dgst -sha256 -hmac "$(openssl rand -hex 32)"
+```console
+$ echo -n "482915" | openssl dgst -sha256 -hmac "$(openssl rand -hex 32)"
 SHA2-256(stdin)= 46e6e0ed58b2063ec161c8952cf310a341185527fc9bf2bb7a9a8783060376c9
 ```
 

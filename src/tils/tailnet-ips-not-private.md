@@ -11,7 +11,7 @@ domain to a Tailscale machine is as simple as creating an A record that points
 to the IPv4 address of the machine in the tailnet. The dig command can be used
 to verify this:
 
-```txt
+```console
 $ dig mydomain.com
 ...
 ;; QUESTION SECTION:
