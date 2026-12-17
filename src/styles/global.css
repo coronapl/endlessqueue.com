@@ -2,24 +2,17 @@
   font-display: swap;
   font-family: "Literata";
   font-style: normal;
-  font-weight: 400;
-  src: url("/fonts/literata/literata-v40-latin-regular.woff2") format("woff2");
+  font-weight: 200 900;
+  src: url("/fonts/literata/literata-v40-latin-variable.woff2") format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: "Literata";
   font-style: italic;
-  font-weight: 400;
-  src: url("/fonts/literata/literata-v40-latin-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-display: swap;
-  font-family: "Literata";
-  font-style: normal;
-  font-weight: 600;
-  src: url("/fonts/literata/literata-v40-latin-600.woff2") format("woff2");
+  font-weight: 200 900;
+  src: url("/fonts/literata/literata-v40-latin-variable-italic.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -46,16 +39,16 @@
   /* Font sizes */
   --fs-xs: 0.875rem;
   --fs-sm: 0.9375rem;
-  --fs-base: 1.0625rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.5rem;
-  --fs-2xl: 2rem;
+  --fs-base: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: clamp(2rem, 1.6rem + 1.6vw, 2.5rem);
 
   /* Line heights */
-  --lh-tight: 1.2;
+  --lh-tight: 1.12;
   --lh-snug: 1.3;
   --lh-code: 1.5;
-  --lh-base: 1.65;
+  --lh-base: 1.7;
 
   /* Font Weight */
   --fw-bold: 600;
@@ -71,7 +64,10 @@
   --space-20: 5rem;
 
   /* Layout */
-  --container: 700px;
+  --container: 760px;
+
+  /* Letter spacing for large display text */
+  --ls-tight: -0.015em;
 }
 
 /* Defaults */
@@ -92,12 +88,14 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-kerning: normal;
+  font-optical-sizing: auto;
 }
 
 h1,
 h2,
 h3 {
-  text-wrap: balance;
+  font-weight: var(--fw-bold);
+  text-wrap: pretty;
 }
 
 p,
@@ -134,7 +132,10 @@ a:hover {
 
 .header-title {
   font-family: var(--serif);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  margin-bottom: var(--space-3);
 }
 
 .header-description {
@@ -148,7 +149,7 @@ a:hover {
 
 /* Post list */
 .post-item {
-  padding: var(--space-4) 0;
+  padding: var(--space-6) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -175,11 +176,7 @@ a:hover {
   font-family: var(--serif);
   font-size: var(--fs-lg);
   line-height: var(--lh-snug);
-}
-
-.post-item-excerpt {
-  margin-top: var(--space-2);
-  color: var(--muted);
+  letter-spacing: -0.005em;
 }
 
 .post-item-excerpt {
@@ -214,6 +211,7 @@ a:hover {
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
 }
 
 .post-meta {
