@@ -9,8 +9,8 @@
     "astro": "astro",
     "check": "astro check",
     "format": "prettier --write src/**",
-    "deploy": "pnpm build && cf deploy ./dist",
-    "deploy:preview": "pnpm build && cf previews deploy ./dist"
+    "deploy": "cf deploy ./dist",
+    "deploy:preview": "cf previews deploy ./dist"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
